@@ -1,14 +1,11 @@
-FROM python:3.10-slim
+FROM python:3.13-slim
 
-RUN apt-get update && apt-get install -y openssh-client
+RUN apt-get update && apt-get install -y openssh-client bash curl tar
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py servers.toml ./
+COPY bash_scripts/ ./bash_scripts/
 
-COPY main.py .
-COPY servers.yaml .
-COPY keys/ ./keys/
-
+RUN pip install --no-cache-dir "asyncssh>=2.21.0"
 
 CMD ["python", "main.py"]

@@ -1,0 +1,8 @@
+[[servers]]
+name = "test"
+host = "localhost"
+user = "admin"
+ssh_port = 22
+local_port = 19120
+remote_port = 19120
+

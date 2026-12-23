@@ -13,6 +13,8 @@ fi
 
 if [[ "$ARCH" == "linux_x86_64" ]]; then
   ARCH="linux-amd64"
+elif [[ "$ARCH" == "linux_arm64" ]]; then
+  ARCH="linux-arm64"
 fi
 
 if [ ! -d "$OUTDIR/$ARCH" ]; then
@@ -29,6 +31,6 @@ FILENAME=$(basename "$URL")
 
 # 将linux_x86_64转换为linux-amd64
 curl -L -o "$OUTDIR/$FILENAME" "$URL"
-tar -xzf "$OUTDIR/$FILENAME" -C "$OUTDIR/$ARCH" 
+tar -xzf "$OUTDIR/$FILENAME" -C "$OUTDIR/$ARCH" --strip-components=1
 rm "$OUTDIR/$FILENAME"
 chmod +x "$OUTDIR/$ARCH/nvidia_gpu_exporter"
